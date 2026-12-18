@@ -1,0 +1,42 @@
+[project]
+name = "tpm-paper"
+version = "0.1.0"
+description = "Target Preference Map training, map prediction and analysis"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "absl-py",
+  "adjusttext",
+  "biopython>=1.81,<2",
+  "keras==2.15.0",
+  "matplotlib>=3.7.1,<4",
+  "mrcfile>=1.5.4,<2",
+  "numpy<2",
+  "openbabel-wheel>=3.1.1,<4",
+  "pandas<3",
+  "scikit-learn<1.8",
+  "scipy",
+  "seaborn",
+  "tensorflow==2.15.1",
+  "tqdm",
+]
+
+[project.optional-dependencies]
+# Newer PyArrow wheels may require NumPy 2 at import time.
+similarity = ["plinder", "pyarrow<22"]
+gpu = ["tensorflow[and-cuda]==2.15.1"]
+
+[dependency-groups]
+dev = ["prek", "pytest", "ruff", "ty"]
+
+[tool.uv]
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[tool.ruff.lint]
+extend-select = ["I"]
+
+[tool.ty.environment]
+root = ["./src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
